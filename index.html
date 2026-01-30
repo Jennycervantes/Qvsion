@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Web Layout</title>
+<link rel="icon" href="ih.jpg" type="image/x-icon">
+
+<style>
+/* Activity & Quiz */
+.activity-question, .quiz-question {
+    border: 2px dashed #F48FB1;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    background-color: #FFF9FC;
+}
+
+.activity-question p, .quiz-question p {
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #C2185B;
+}
+
+input[type="radio"], input[type="number"] {
+    margin-right: 8px;
+}
+
+/* Buttons */
+button {
+    padding: 10px 20px;
+    background-color: #FFB6D5;
+    color: #C2185B;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #F48FB1;
+    color: white;
+}
+
+/* Results */
+#activity1Result, #activity2Result, #activity3Result, #result {
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 16px;
+    color: #C2185B;
+}
+
+/* Body */
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: #FFF0F7;
+}
+
+/* Layout */
+.container {
+    display: flex;
+    width: 100%;
+}
+
+/* Main content */
+article {
+    padding: 20px;
+    width: 70%;
+    background-color: #FFD6E8;
+    min-height: 300px;
+    text-align: center;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 30%;
+    background: #FFE4F0;
+    padding: 20px;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.sidebar ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.sidebar ul li a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: #C2185B;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 10px;
+}
+
+.sidebar ul li a:hover {
+    background: #FFB6D5;
+    color: white;
+}
+
+/* Navigation */
+ul.nav {
+    display: flex;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color: #FFB6D5;
+}
+
+ul.nav li {
+    position: relative;
+}
+
+ul.nav li a {
+    display: block;
+    color: #C2185B;
+    padding: 14px 16px;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+ul.nav li a:hover {
+    background-color: #FFD6E8;
+    color: #C2185B;
+}
+
+/* Dropdown */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #FFE4F0;
+    min-width: 220px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    z-index: 10;
+}
+
+.dropdown-content li a {
+    padding: 10px;
+    display: block;
+}
+
+.dropdown-content li a:hover {
+    background-color: #FFD6E8;
+    color: #C2185B;
+}
+
+.show {
+    display: block;
+}
+
+/* Header */
+header {
+    background-color: #F48FB1;
+    padding: 5px;
+    text-align: center;
+    font-size: 35px;
+    color: white;
+}
+
+/* Footer */
+footer {
+    background-color: #C2185B;
+    padding: 5px;
+    text-align: center;
+    color: #FFF9FC;
+}
+
+/* Text */
+h1, h2, h3 {
+    font-weight: bold;
+    color: #C2185B;
+}
+
+p {
+    margin-bottom: 1em;
+}
+
+.name {
+    color: #C2185B;
+}
+
+.highlight {
+    color: #C2185B;
+    font-weight: bold;
+}
+
+#content form {
+    text-align: left;
+}
+
+#content .question,
+#content .activity-question,
+#content .quiz-question {
+    margin-bottom: 20px;
+    padding: 15px;
+}
+
+#content p {
+    margin-bottom: 10px;
+}
+
+#content label {
+    display: block;
+    margin-left: 10px;
+    margin-bottom: 6px;
+}
+
+#content input[type="number"] {
+    margin-left: 10px;
+}
+
+#content button {
+    margin-top: 20px;
+    margin-left: 10px;
+}
+
+#activity1Result,
+#activity2Result,
+#activity3Result,
+#result {
+    text-align: left;
+    margin-left: 10px;
+}
+
+#content label {
+    display: block;
+    margin-left: 10px;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+#content input[type="radio"] {
+    transform: scale(1.3);
+    margin-right: 10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h2> SDIHS </h2>
+    <h3 style="font-size: 18px;"> Santo Domingo Integrated High School </h3>
+</header>
+
+<ul class="nav">
+    <li><a href="#" onclick="showHome(); return false;"> Home </a></li>
+
+    <li>
+        <a onclick="toggleDropdown('activitiesDD')"> Activities ▼ </a>
+<ul class="dropdown-content" id="activitiesDD">
+    <li><a href="#" onclick="loadActivity('activity1'); return false;">Activity 1</a></li>
+    <li><a href="#" onclick="loadActivity('activity2'); return false;">Activity 2</a></li>
+    <li><a href="#" onclick="loadActivity('activity3'); return false;">Activity 3</a></li>
+</ul>
+    </li>
+
+    <li>
+        <a onclick="toggleDropdown('assessmentDD')"> Assessment ▼ </a>
+        <ul class="dropdown-content" id="assessmentDD">
+            <li><a href="#" onclick="loadQuiz(1)">Quiz 1</a></li>
+            <li><a href="#" onclick="loadQuiz(2)">Quiz 2</a></li>
+            <li><a href="#" onclick="loadQuiz(3)">Quiz 3</a></li>
+        </ul>
+    </li>
+
+    <li>
+        <a onclick="toggleDropdown('q1DD')"> First Quarter ▼ </a>
+        <ul class="dropdown-content" id="q1DD">
+            <li><a href="jenny.html">School Profile</a></li>
+            <li><a href="nutrition.html">Digital Art</a></li>
+            <li><a href="table.html">Table</a></li>
+            <li><a href="pt2.html">Performance Task 2</a></li>
+        </ul>
+    </li>
+
+    <li>
+        <a onclick="toggleDropdown('q2DD')"> Second Quarter ▼ </a>
+        <ul class="dropdown-content" id="q2DD">
+            <li><a href="ine.html">Image Map</a></li>
+            <li><a href="I.html">E-portfolio</a></li>
+            <li><a href="quake.html">List</a></li>
+            <li><a href="table.html">Table</a></li>
+        </ul>
+    </li>
+
+    <li>
+        <a onclick="toggleDropdown('aboutDD')"> About ▼ </a>
+        <ul class="dropdown-content" id="aboutDD">
+            <li><a href="https://www.facebook.com/maechelle.amadarsianoya">Alimpuyo, J-ann G.</a></li>
+            <li><a href="https://www.facebook.com/darlyn.asumbra.5">Asumbra, Darlyn R.</a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=61578976201670">Busa, Ruxiane Antonette</a></li>
+            <li><a href="https://www.facebook.com/je.nny.410302">Cervantes, Jenny B.</a></li>
+            <li><a href="https://www.facebook.com/ekaa.027">Librero, Erica S.</a></li>
+        </ul>
+    </li>
+</ul>
+
+<section>
+<div class="container">
+
+<nav class="sidebar">
+    <ul>
+        <li><a onclick="loadSidebar('home')"> Content </a></li>
+        <li><a onclick="loadSidebar('objectives')"> Objectives</a></li>
+        <li><a onclick="loadSidebar('legal')"> Legal Basis</a></li>
+        <li><a onclick="loadSidebar('references')"> References</a></li>
+    </ul>
+</nav>
+
+<article id="content">
+    <h2>Welcome SDIHS!</h2>
+    <p>
+        Batang Santo likas na mabait, matalino, at aktibo!<br>
+        A place for talented students!
+    </p>
+</article>
+</div>
+</section>
+
+<footer>
+<p> © Fourth Year Students Batch 2025-2026.</p>
+</footer>
+
+<script>
+
+function submitActivity1() {
+    let score = 0;
+    if (document.querySelector('input[name="a1"]:checked')?.value === "A") score++;
+    if (document.querySelector('input[name="a2"]:checked')?.value === "D") score++;
+    document.getElementById("activity1Result").innerHTML =
+        `Score: ${score} / 2`;
+}
+
+function submitActivity2() {
+    let score = 0;
+    if (document.querySelector('input[name="b1"]:checked')?.value === "True") score++;
+    if (document.querySelector('input[name="b2"]:checked')?.value === "False") score++;
+    document.getElementById("activity2Result").innerHTML =
+        `Score: ${score} / 2`;
+}
+;
+
+function loadActivity(activity) {
+    const content = document.getElementById("content");
+
+    // ----------- Activity 1 -----------
+    if (activity === "activity1") {
+        content.innerHTML = `
+        <h2>Activity 1: Identify the Concept</h2>
+        <p>Directions: Choose the correct concept being described in each statement.</p>
+        <form id="activity1Form">
+
+        <p>Choices:<br>
+        A. Frequency of Terms<br>
+        B. Importance Level<br>
+        C. Teacher’s Past Quiz Pattern<br>
+        D. Lesson Analysis<br>
+        E. Question Prediction</p>
+
+        <p>1.) This refers to how often a word or idea appears in a lesson.</p>
+        <label><input type="radio" name="a1" value="A"> A. Frequency of Terms</label><br>
+        <label><input type="radio" name="a1" value="B"> B. Importance Level</label><br>
+        <label><input type="radio" name="a1" value="C"> C. Teacher’s Past Quiz Pattern</label><br>
+        <label><input type="radio" name="a1" value="D"> D. Lesson Analysis</label><br>
+        <label><input type="radio" name="a1" value="E"> E. Question Prediction</label><br><br>
+
+        <p>2.) This focuses on identifying key topics such as main ideas, definitions, and objectives.</p>
+        <label><input type="radio" name="a2" value="A"> A. Frequency of Terms</label><br>
+        <label><input type="radio" name="a2" value="B"> B. Importance Level</label><br>
+        <label><input type="radio" name="a2" value="C"> C. Teacher’s Past Quiz Pattern</label><br>
+        <label><input type="radio" name="a2" value="D"> D. Lesson Analysis</label><br>
+        <label><input type="radio" name="a2" value="E"> E. Question Prediction</label><br><br>
+
+        <p>3.) This analyzes the common types of questions used by the teacher in previous quizzes.</p>
+        <label><input type="radio" name="a3" value="A"> A. Frequency of Terms</label><br>
+        <label><input type="radio" name="a3" value="B"> B. Importance Level</label><br>
+        <label><input type="radio" name="a3" value="C"> C. Teacher’s Past Quiz Pattern</label><br>
+        <label><input type="radio" name="a3" value="D"> D. Lesson Analysis</label><br>
+        <label><input type="radio" name="a3" value="E"> E. Question Prediction</label><br><br>
+
+        <p>4.) This process involves studying the lesson content before generating questions.</p>
+        <label><input type="radio" name="a4" value="A"> A. Frequency of Terms</label><br>
+        <label><input type="radio" name="a4" value="B"> B. Importance Level</label><br>
+        <label><input type="radio" name="a4" value="C"> C. Teacher’s Past Quiz Pattern</label><br>
+        <label><input type="radio" name="a4" value="D"> D. Lesson Analysis</label><br>
+        <label><input type="radio" name="a4" value="E"> E. Question Prediction</label><br><br>
+
+        <p>5.) This is the final step where possible quiz questions are generated.</p>
+        <label><input type="radio" name="a5" value="A"> A. Frequency of Terms</label><br>
+        <label><input type="radio" name="a5" value="B"> B. Importance Level</label><br>
+        <label><input type="radio" name="a5" value="C"> C. Teacher’s Past Quiz Pattern</label><br>
+        <label><input type="radio" name="a5" value="D"> D. Lesson Analysis</label><br>
+        <label><input type="radio" name="a5" value="E"> E. Question Prediction</label><br><br>
+
+        <button type="button" onclick="submitActivity1()">Submit</button>
+        </form>
+        <div id="activity1Result"></div>
+        `;
+
+        // Function to submit Activity 1
+        window.submitActivity1 = function() {
+            let score = 0;
+            if (document.querySelector('input[name="a1"]:checked')?.value === "A") score++;
+            if (document.querySelector('input[name="a2"]:checked')?.value === "B") score++;
+            if (document.querySelector('input[name="a3"]:checked')?.value === "C") score++;
+            if (document.querySelector('input[name="a4"]:checked')?.value === "D") score++;
+            if (document.querySelector('input[name="a5"]:checked')?.value === "E") score++;
+            document.getElementById("activity1Result").innerHTML = `Score: ${score} / 5`;
+        }
+    }
+
+    // ----------- Activity 2 -----------
+    else if (activity === "activity2") {
+        content.innerHTML = `
+        <h2>Activity 2: True or False – QVision App</h2>
+        <p>Directions: Choose True or False for each statement.</p>
+        <form id="activity2Form">
+
+        <p>1.) This refers to how often a word or idea appears in a lesson.</p>
+        <label><input type="radio" name="b1" value="True"> True</label>
+        <label><input type="radio" name="b1" value="False"> False</label><br><br>
+
+        <p>2.) This focuses on identifying key topics such as main ideas, definitions, and objectives.</p>
+        <label><input type="radio" name="b2" value="True"> True</label>
+        <label><input type="radio" name="b2" value="False"> False</label><br><br>
+
+        <p>3.) This analyzes the common types of questions used by the teacher in previous quizzes.</p>
+        <label><input type="radio" name="b3" value="True"> True</label>
+        <label><input type="radio" name="b3" value="False"> False</label><br><br>
+
+        <p>4.) This process involves studying the lesson content before generating questions.</p>
+        <label><input type="radio" name="b4" value="True"> True</label>
+        <label><input type="radio" name="b4" value="False"> False</label><br><br>
+
+        <p>5.) This is the final step where possible quiz questions are generated.</p>
+        <label><input type="radio" name="b5" value="True"> True</label>
+        <label><input type="radio" name="b5" value="False"> False</label><br><br>
+
+        <button type="button" onclick="submitActivity2()">Submit</button>
+        </form>
+        <div id="activity2Result"></div>
+        `;
+
+        // Function to submit Activity 2
+        window.submitActivity2 = function() {
+            let score = 0;
+            if (document.querySelector('input[name="b1"]:checked')?.value === "True") score++;
+            if (document.querySelector('input[name="b2"]:checked')?.value === "False") score++;
+            if (document.querySelector('input[name="b3"]:checked')?.value === "True") score++;
+            if (document.querySelector('input[name="b4"]:checked')?.value === "True") score++;
+            if (document.querySelector('input[name="b5"]:checked')?.value === "True") score++;
+            document.getElementById("activity2Result").innerHTML = `Score: ${score} / 5`;
+        }
+    }
+
+    // ----------- Activity 3 -----------
+    else if (activity === "activity3") {
+        content.innerHTML = `
+        <h2>Activity 3: Arrange in Order (Process-Based)</h2>
+        <p>Directions: Arrange the steps in the correct order by writing 1–5 in the input boxes.</p>
+        <form id="activity3Form">
+
+        <p>_____ The app analyzes the lesson content provided by the student.</p>
+        <input type="number" min="1" max="5" name="c1"><br><br>
+
+        <p>_____ QVision identifies frequently used terms in the lesson.</p>
+        <input type="number" min="1" max="5" name="c2"><br><br>
+
+        <p>_____ The app studies the teacher’s past quiz patterns.</p>
+        <input type="number" min="1" max="5" name="c3"><br><br>
+
+        <p>_____ Important concepts are ranked based on importance level.</p>
+        <input type="number" min="1" max="5" name="c4"><br><br>
+
+        <p>_____ Possible quiz questions are generated.</p>
+        <input type="number" min="1" max="5" name="c5"><br><br>
+
+        <button type="button" onclick="submitActivity3()">Submit</button>
+        </form>
+        <div id="activity3Result"></div>
+        `;
+
+        // Function to submit Activity 3
+        window.submitActivity3 = function() {
+            const answers = [1,2,4,3,5]; // Correct order
+            let score = 0;
+            for(let i=1;i<=5;i++){
+                const val = parseInt(document.querySelector(`input[name="c${i}"]`).value);
+                if(val === answers[i-1]) score++;
+            }
+            document.getElementById("activity3Result").innerHTML = `Score: ${score} / 5`;
+        }
+    }
+}
+
+    
+// Dropdown function
+function toggleDropdown(id) {
+    const allDropdowns = document.querySelectorAll(".dropdown-content");
+    allDropdowns.forEach(dd => {
+        if(dd.id !== id) dd.classList.remove("show");
+    });
+    document.getElementById(id).classList.toggle("show");
+}
+
+// Home direct content
+function showHome() {
+    const content = document.getElementById("content");
+    content.innerHTML = `
+        <h2>Home</h2>
+        <a href="QVision.html"target="_blank"><button>back</button><br></a>
+
+
+<h><b>Sto. Domingo Integrated High School</b></h>
+
+<body style= "background:pink">
+
+<p><b>Name:</b>Jenny Cervantes</p>
+<p><b>Section:</b>10 Banahaw</p>
+
+
+<hr><h1 style = "color: maroon"><em>ACTIVITY 5:MISSION,VISION,CORE VALUES</em></h1>
+
+<hr><h1 style = "border:5px groove brown;color: maroon">Mission</h1>
+To protect and promote the right of every Filipino to quality, equitable, culture-based, and complete basic education where:</p>
+
+<br><ins>students</ins> learn in a child-friendly, gender-sensitive, safe, and motivating environment.<ins>teachers</ins> facilitate learning and constantly nurture every learner.
+
+<br><ins>Administrators and staff</ins>, as stewards of the institution, ensure an enabling and supportive environment for effective learning to happen.</p>
+
+<br><ins>Family, community, and other stakeholders</ins> are actively engaged and share responsibility for developing life-long learners.
+
+<hr><h1 style = "border:5px groove brown;color: maroon">Vision</h1>
+We dream of Filipinos who passionately love their country and whose values aand competencies enable them to realize theur full potential and contribute meaningfully to building the nation.</p>
+<br>As a learner-centered public institution,the Department of Education continuously improves itself to better serve its stakeholders.
+
+
+<hr><h1 style = "border:5px groove brown;color:maroon">Core Values</h1>
+<p style="border:5px dotted lavender;text-align:center; color:white; background-color:grey":/p>Maka-Diyos</p>
+<p style="border:5px dotted lavender;text-align:center; color:white; background-color:grey":/p>Maka-tao</p>
+<p style="border:5px dotted lavender;text-align:center; color:white; background-color:grey":/p>Makalikasan</p>
+<p style="border:5px dotted lavender;text-align:center; color:white; background-color:grey":/p>Makabansa</p>
+
+
+<p><b>submited to:</b> Sir Joseph Trajano</p>
+<p><b>deadline:</b>July 18, 2025</p>
+
+<a href ="https://youtu.be/SCD5sDP4-8c?si=_w5HaHCLXP4NLKu3">click if u want to watch on YouTube</a><br>
+    `;
+    document.querySelectorAll(".dropdown-content").forEach(dd => dd.classList.remove("show"));
+}
+
+// Sidebar loader with content
+function loadSidebar(section) {
+    const content = document.getElementById("content");
+
+    if(section === 'home') {
+        content.innerHTML = `
+        <h2>Content</h2>
+        <p>
+       <span class="highlight">QVision</span> is a <span class="highlight">smart study app</span> that helps students prepare for quizzes by generating
+        <span class="highlight">possible questions</span> based on their lessons. It analyzes
+        <span class="highlight">term frequency</span>, identifies <span class="highlight">important topics</span>, and examines
+        <span class="highlight">patterns from previous quizzes</span> to understand what concepts are most likely to appear.
+        Instead of guessing what to study, students get a <span class="highlight">focused list of questions</span> that highlight
+        the <span class="highlight">key ideas</span> from their notes.
+        <br><br>
+        By using <span class="highlight">QVision</span>, students can study more <span class="highlight">efficiently</span> and
+        <span class="highlight">confidently</span>. The app organizes <span class="highlight">important information</span>,
+        provides <span class="highlight">question suggestions</span>, and helps learners review in a
+        <span class="highlight">structured way</span>. It doesn’t promote <span class="highlight">cheating</span>—rather, it supports
+        <span class="highlight">effective study habits</span> by turning lessons into
+        <span class="highlight">helpful practice questions</span> that make quiz preparation easier and more meaningful.
+</p>
+
+        <p>
+        <a href="apps.html" target="_blank">
+        QVision Apps
+        </a>
+        </p>
+        `;
+    }
+
+    else if(section === 'objectives') {
+        content.innerHTML = `
+        <h2>Objectives</h2>
+        <p>
+        The objective of this website is to help students study more <span class="highlight">effectively</span> by generating
+        <span class="highlight">possible quiz questions</span> based on their lessons,
+        allowing them to focus on <span class="highlight">key concepts</span> and better prepare for <span class="highlight">assessments</span>.
+        </p>
+        `;
+    }
+
+    else if(section === 'legal') {
+        content.innerHTML = `
+        <h2>Legal Basis</h2>
+        <p>
+        The development and use of <span class="highlight">QVision</span>, an
+        <span class="highlight">educational question-prediction application</span>, is grounded on the following
+        <span class="highlight">legal and policy principles</span>:
+        <br><br>
+        <span class="highlight">1. Right to Access Educational Resources</span><br>
+        Under the <span class="highlight">Universal Declaration of Human Rights</span>, <span class="highlight">Article 26</span>,
+        learners have the right to access <span class="highlight">tools and methods</span> that support
+        <span class="highlight">effective learning</span>. <span class="highlight">QVision</span> provides
+        <span class="highlight">supplemental study assistance</span> by analyzing lessons and helping students review more efficiently.
+        <br><br>
+        <span class="highlight">2. Promotion of Technology for Education</span><br>
+        According to the <span class="highlight">Philippine Department of Education (DepEd)</span>
+        <span class="highlight">ICT in Education policies</span>, the use of <span class="highlight">digital tools</span> that enhance
+        <span class="highlight">studying</span>, <span class="highlight">comprehension</span>, and
+        <span class="highlight">academic preparation</span> is encouraged, as long as these tools do not promote
+        <span class="highlight">academic dishonesty</span>. <span class="highlight">QVision</span> does not provide
+        <span class="highlight">actual quiz answers</span>; it only uses <span class="highlight">patterns</span> and
+        <span class="highlight">lesson content</span> to help students review.
+        </p>
+        `;
+    }
+
+    else if(section === 'references') {
+        content.innerHTML = `
+        <h2>References</h2>
+        <p>
+        Manning, C. D., Raghavan, P., & Schütze, H. (2008). Introduction to Information Retrieval. Cambridge University Press.
+        <br>
+        – Used as a basis for concepts related to text analysis and term frequency.
+        <br><br>
+        Jurafsky, D., & Martin, J. H. (2023). Speech and Language Processing (3rd ed.). Pearson.
+        <br>
+        – Source for information on natural language processing and pattern analysis.
+        <br><br>
+        Romero, C., & Ventura, S. (2020). Educational data mining: A review of the state of the art. IEEE Transactions on Systems, Man, and Cybernetics.
+        <br>
+        – Supports the idea of using student data patterns to predict learning outcomes.
+        </p>
+        `;
+    }
+
+}
+
+// Quizzes
+const quizzes = {
+    1: {
+        title: "Quiz 1: Understanding QVision",
+        questions: [
+            {q:"What is the main purpose of QVision?", a:["To give exact quiz answers","To help students prepare for quizzes","To replace teachers","To make lessons shorter"], correct:1},
+            {q:"QVision is best described as a _____.", a:["Gaming app","Social media app","Smart study app","Messaging app"], correct:2},
+            {q:"What does QVision generate for students?", a:["Random notes","Final exam results","Possible quiz questions","Homework answers"], correct:2},
+            {q:"QVision helps students avoid _____.", a:["Studying","Guessing what to review","Using notes","Taking quizzes"], correct:1},
+            {q:"Who can use the QVision app?", a:["Teachers only","Top students only","All students","Parents only"], correct:2}
+        ]
+    },
+    2: {
+        title: "Quiz 2: How QVision Works",
+        questions: [
+            {q:"What does “term frequency” mean in QVision?", a:["Length of the lesson","Number of quizzes","How often a term appears in the lesson","Difficulty of the subject"], correct:2},
+            {q:"Why does QVision identify important topics?", a:["To delete them","To highlight key ideas for review","To make quizzes harder","To skip lessons"], correct:1},
+            {q:"What does QVision analyze from previous quizzes?", a:["Student scores","Teacher’s quiz patterns","Classroom rules","Attendance list"], correct:1},
+            {q:"Why are quiz patterns important to QVision?", a:["To copy quizzes","To understand likely question styles","To change the subject","To shorten exams"], correct:1},
+            {q:"Which information helps QVision work properly?", a:["Student passwords","Lesson content and notes","Phone model","Internet speed"], correct:1}
+        ]
+    },
+    3: {
+        title: "Quiz 3: Benefits and Purpose of QVision",
+        questions: [
+            {q:"How does QVision help students study efficiently?", a:["By giving answers","By organizing important information","By skipping lessons","By removing quizzes"], correct:1},
+            {q:"QVision helps students feel more _____.", a:["Confused","Stressed","Confident","Lazy"], correct:2},
+            {q:"Why is QVision not considered cheating?", a:["It blocks quizzes","It replaces exams","It supports proper study habits","It hides information"], correct:2},
+            {q:"What skill does QVision mainly support?", a:["Memorizing answers","Effective reviewing","Guessing questions","Avoiding study"], correct:1},
+            {q:"QVision turns lessons into _____.", a:["Games","Videos","Practice questions","Exams"], correct:2}
+        ]
+    }
+};
+
+function loadQuiz(id){
+    const quiz = quizzes[id];
+    const content = document.getElementById("content");
+    let html = `<h2>${quiz.title}</h2><form id="quizForm">`;
+    quiz.questions.forEach((q,i)=>{
+        html += `<div class="question"><p>${i+1}. ${q.q}</p>`;
+        q.a.forEach((ans,j)=>{
+            html += `<label><input type="radio" name="q${i}" value="${j}"> ${ans}</label>`;
+        });
+        html += `</div>`;
+    });
+    html += `<button type="button" onclick="submitQuiz(${id})">Submit</button></form><div id="result"></div>`;
+    content.innerHTML = html;
+}
+
+function submitQuiz(id){
+    const quiz = quizzes[id];
+    let score = 0;
+    for(let i=0;i<quiz.questions.length;i++){
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if(selected && parseInt(selected.value) === quiz.questions[i].correct) score++;
+    }
+    document.getElementById("result").innerHTML = `You scored ${score} out of ${quiz.questions.length}`;
+}
+</script>
+
+</body>
+</html>
